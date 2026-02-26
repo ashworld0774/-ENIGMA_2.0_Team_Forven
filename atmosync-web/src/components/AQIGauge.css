@@ -1,0 +1,111 @@
+.aqi-gauge-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  border-top: 4px solid var(--green-500);
+}
+.aqi-gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.aqi-gauge-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--gray-800);
+}
+.aqi-badge {
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.aqi-gauge-body {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.aqi-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 5px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--gray-50);
+}
+.aqi-number {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.aqi-unit {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.aqi-info {
+  flex: 1;
+}
+.aqi-emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+.aqi-desc {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+/* Bar */
+.aqi-bar-wrap {
+  margin-top: 8px;
+}
+.aqi-bar-bg {
+  height: 10px;
+  border-radius: 5px;
+  position: relative;
+  overflow: visible;
+}
+.aqi-bar-gradient {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(to right, #10B981, #EAB308, #F97316, #EF4444, #8B5CF6, #991B1B);
+}
+.aqi-bar-pointer {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 18px;
+  background: var(--gray-800);
+  border-radius: 3px;
+  transform: translateX(-50%);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.aqi-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.aqi-bar-labels span {
+  font-size: 0.7rem;
+  color: var(--gray-400);
+}
+
+@media (max-width: 500px) {
+  .aqi-gauge-body {
+    flex-direction: column;
+    text-align: center;
+  }
+}

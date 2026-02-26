@@ -1,0 +1,58 @@
+.pollutant-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+.pollutant-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--gray-800);
+  margin-bottom: 20px;
+}
+.pollutant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.pollutant-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+.pollutant-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.pollutant-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+.pollutant-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+.pollutant-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+.pollutant-unit {
+  font-size: 0.7rem;
+  color: var(--gray-400);
+}
+
+@media (max-width: 500px) {
+  .pollutant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

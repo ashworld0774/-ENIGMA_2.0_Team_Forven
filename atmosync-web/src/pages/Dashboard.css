@@ -1,0 +1,228 @@
+.dashboard {
+  min-height: calc(100vh - 64px);
+  background: var(--gray-50);
+  padding: 32px 24px 60px;
+}
+.dash-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Loading */
+.dash-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 14px;
+}
+.dash-loading h3 {
+  color: var(--gray-700);
+  font-family: var(--font-heading);
+}
+.dash-loading p {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+.spinner-lg {
+  width: 40px;
+  height: 40px;
+  border: 3.5px solid var(--gray-200);
+  border-top-color: var(--blue-600);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Header */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.dash-header h1 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+.dash-subtitle {
+  color: var(--gray-500);
+  font-size: 0.95rem;
+}
+.dash-time {
+  color: var(--gray-400);
+  font-size: 0.85rem;
+}
+.dash-refresh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: white;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  transition: var(--transition);
+}
+.dash-refresh:hover {
+  border-color: var(--blue-400);
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+/* Main Grid */
+.dash-grid-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.dash-grid-secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Station Card */
+.station-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.station-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--green-500);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.station-tag {
+  padding: 3px 10px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Comparison */
+.comparison-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+.comparison-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--gray-800);
+  margin-bottom: 18px;
+}
+.comp-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 0.95rem;
+  color: var(--gray-700);
+}
+.comp-row:last-child {
+  border-bottom: none;
+}
+.your-row {
+  background: var(--blue-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--blue-200);
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+.comp-aqi {
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.comp-aqi.good {
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+/* ML CTA */
+.ml-cta {
+  display: block;
+  background: linear-gradient(135deg, var(--blue-600), #6C3FC5);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  color: white;
+  transition: var(--transition-slow);
+}
+.ml-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.3);
+}
+.ml-cta-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ml-cta-icon {
+  font-size: 2.8rem;
+}
+.ml-cta h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+.ml-cta p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dash-grid-main,
+  .dash-grid-secondary {
+    grid-template-columns: 1fr;
+  }
+  .dash-header h1 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 500px) {
+  .dashboard {
+    padding: 20px 16px 40px;
+  }
+  .ml-cta-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,35 @@
+.map-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+}
+.map-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--gray-800);
+}
+.map-coords {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  font-family: monospace;
+  background: var(--gray-100);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+.map-wrapper {
+  height: 350px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .map-wrapper {
+    height: 260px;
+  }
+}

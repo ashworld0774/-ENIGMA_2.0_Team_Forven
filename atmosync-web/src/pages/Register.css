@@ -1,0 +1,21 @@
+.register-left {
+  background: linear-gradient(135deg, var(--green-600) 0%, var(--blue-700) 100%) !important;
+}
+.register-btn {
+  background: var(--green-600) !important;
+}
+.register-btn:hover:not(:disabled) {
+  background: var(--green-700) !important;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 500px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
