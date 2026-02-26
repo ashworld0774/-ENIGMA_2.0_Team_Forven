@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7
+    container_name: lung-risk-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: lung_risk_platform
+    restart: unless-stopped
+
+  # Node.js Backend
+  backend:
+    build: ./backend
+    container_name: lung-risk-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/lung_risk_platform
+      - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_key_2024}
+      - JWT_EXPIRE=7d
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+      - AI_SERVICE_URL=http://ai-service:8000
+      - FRONTEND_URL=http://localhost:3000
+    depends_on:
+      - mongodb
+      - ai-service
+    restart: unless-stopped
+
+  # Python AI Microservice
+  ai-service:
+    build: ./ai-service
+    container_name: lung-risk-ai
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # React Frontend
+  frontend:
+    build: ./frontend
+    container_name: lung-risk-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
